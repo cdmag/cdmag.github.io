@@ -1169,5 +1169,66 @@
     "webamp_tracks": [],
     "note": "28 оцифровка. Впервые узнал про Black Legion, похоже игра так и не дожила до релиза.",
     "viewpage_description": "Апрельский демо-диск «Страны игр» 1998 года предлагает сразу несколько заметных новинок. Здесь можно попробовать тактический симулятор BattleZone, свежие адд-оны к Quake 2, демо Metal Knights 98 и TalkWorld, а также российскую RPG Empiriana с обновлением. В разделе видео — трейлеры к «Аллодам: Печать Тайны» и Black Legion. Дополнительно на диске лежит Internet Explorer 4.0 в английской и русской версиях."
+  },
+  {
+    "id": "nim-1999-04",
+    "added": "2026-12-06",
+    "width": 1600,
+    "height": 1200,
+    "magazine": "nim",
+    "magazine_title": "Навигатор игрового мира",
+    "year": 1999,
+    "issue": "04",
+    "title": "Навигатор игрового мира №04 (24) — Апрель 1999",
+    "path": "/discs/nim/1999/04/index.html",
+    "cover_image": "/discs/nim/1999/04/assets/img/cover.webp",
+    "magazine_url": "https://archive.org/details/GameWorldNavigator_1999-04-024",
+    "disc_image": "/discs/nim/1999/04/assets/img/disc.webp",
+    "download_iso": "",
+    "vk_playlist_url": "https://vk.ru/music/playlist/-240437459_18_f80de4ca34f572e8e0",
+    "webamp_tracks": [
+  {
+    "metaData": {
+      "artist": "НИМ #04/1999",
+      "title": "Неизвестный трек 1"
+    },
+    "url": "music/nim/1999/04/bgm1.opus",
+    "duration": 248
+  },
+  {
+    "metaData": {
+      "artist": "НИМ #04/1999",
+      "title": "Неизвестный трек 2"
+    },
+    "url": "music/nim/1999/04/bgm2.opus",
+    "duration": 199
+  },
+  {
+    "metaData": {
+      "artist": "НИМ #04/1999",
+      "title": "Неизвестный трек 3"
+    },
+    "url": "music/nim/1999/04/bgm3.opus",
+    "duration": 134
+  },
+  {
+    "metaData": {
+      "artist": "НИМ #04/1999",
+      "title": "Неизвестный трек 4"
+    },
+    "url": "music/nim/1999/04/bgm4.opus",
+    "duration": 133
+  },
+  {
+    "metaData": {
+      "artist": "НИМ #04/1999",
+      "title": "Неизвестный трек 5"
+    },
+    "url": "music/nim/1999/04/bgm5.opus",
+    "duration": 224
+  }
+],
+    "note": "29 оцифровка. Обожаю авторские ошибки на таких дисках, например тут одна из лучших игр по DnD про искупление получила забавный подзаголовок. Еще автор диска оставил лаконичный комментарий: 'Shit. It's over...' :)",
+    "viewpage_description": "Апрельский диск «Навигатора игрового мира» за 1999 год собрал демо-версии, которые тогда обсуждали все: тестовую Quake III: Arena, Descent III, Hidden and Dangerous, Shadow Company, Slave Zero и Killer Tanks, а из отечественного — «Громаду», «Русскую рулетку 2» и Swarog от Alawar. В видеоразделе есть ролики по Planescape: Torment, Anachronox и Wheel of Time, а также трейлер «Звёздных войн: Скрытая угроза», вышедший незадолго до премьеры фильма. Отдельно для любителей киберспорта: демо-записи финала командного чемпионата по Quake 2 между NiP и Kick из московского интернет-кафе «Остров Формозы»."
   }
 ]

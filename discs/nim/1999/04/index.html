@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Навигатор игрового мира 04/1999</title>
+<link rel="preload" href="assets/img/ui/bg.webp" as="image">
+<link rel="preload" href="assets/img/ui/bonus1.webp" as="image">
+<link rel="preload" href="assets/img/ui/nip1.webp" as="image">
+<link rel="preload" href="assets/img/ui/kick1.webp" as="image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Michroma&family=Russo+One&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="stage">
+<div class="bg"></div>
+<nav class="menu">
+<button class="item demos" type="button">DEMOS</button>
+<button class="item movies" type="button">MOVIES</button>
+<button class="item files" type="button">FILES</button>
+<button class="item internet" type="button">INTERNET</button>
+<button class="item exit" type="button">EXIT</button>
+</nav>
+<div class="list"></div>
+<div class="mlist"></div>
+<div class="flist"></div>
+<p class="btext">Демо-файлы с финального матча последнего командного чемпионата, проводившегося компанией "Формоза" в интернет-кафе "Остров Формозы". Здесь в яростной схватке схлестнулись две лучших московских команды - NiP и Kick. Вы сможете наблюдать за напряженной игрой профессионалов Quake 2 от лица каждого из участников. Разархивировать демофайлы надо в директорию baseq2\demos, которая находится в каталоге с Quake 2. Затем пишите в консоли "map [имя демки].dm2" (например "map c_dm5.dm2") и смотрите, вернее учитесь, как правильно надо играть тимплей.</p>
+<button class="nip" type="button" aria-label="NiP"></button>
+<button class="kick" type="button" aria-label="Kick"></button>
+<div class="info"><h2></h2><p class="g"></p><p class="d"></p><p class="p"></p><p class="s"></p><p class="desc"></p></div>
+<button class="install" type="button">INSTALL</button>
+<div class="thumbs"><button class="thumb" type="button" style="--i:0"></button><button class="thumb" type="button" style="--i:1"></button><button class="thumb" type="button" style="--i:2"></button></div>
+<div class="viewer"><div class="vi"></div></div>
+<button class="bonus" type="button" aria-label="Bonus"></button>
+<div class="dim"><div class="msg">Все файлы доступны в образе диска</div></div>
+<div class="player"></div>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

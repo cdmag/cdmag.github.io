@@ -14,10 +14,13 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
     }
     const DEFAULT_PLAYER = "webamp";
     const AUTOPLAY_KEY = "cdmag-autoplay";
+    const VOLUME_KEY = "cdmag-volume";
+    /** Громкость Webamp по умолчанию (0–100), если пользователь ещё не менял */
+    const DEFAULT_VOLUME = 20;
 
     let activePlayer = DEFAULT_PLAYER;
     let webampInstance = null;
-    let autoplayEnabled = false;
+    let autoplayEnabled = true; // по умолчанию включено
 
     // Пропорции текущей оболочки; на главной — как 1600×1200 (4:3)
     let currentDiscAspect = 1600 / 1200;
@@ -33,14 +36,75 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
       return autoplayEnabled;
     }
 
+    function getStoredVolume() {
+      try {
+        const raw = localStorage.getItem(VOLUME_KEY);
+        if (raw === null || raw === "") return DEFAULT_VOLUME;
+        const n = parseInt(raw, 10);
+        if (!Number.isFinite(n)) return DEFAULT_VOLUME;
+        return Math.max(0, Math.min(100, n));
+      } catch (e) {
+        return DEFAULT_VOLUME;
+      }
+    }
+
+    function setStoredVolume(vol) {
+      try {
+        const n = Math.max(0, Math.min(100, Math.round(Number(vol))));
+        localStorage.setItem(VOLUME_KEY, String(n));
+      } catch (e) {}
+    }
+
+    function applyWebampVolume(webamp) {
+      if (!webamp || !webamp.store) return;
+      // Читаем сохранённое ИЛИ дефолт 20% (не полагаемся на дефолт Webamp ~78%)
+      let vol = DEFAULT_VOLUME;
+      try {
+        const raw = localStorage.getItem(VOLUME_KEY);
+        if (raw !== null && raw !== "") {
+          const n = parseInt(raw, 10);
+          if (Number.isFinite(n)) vol = Math.max(0, Math.min(100, n));
+        } else {
+          localStorage.setItem(VOLUME_KEY, String(DEFAULT_VOLUME));
+        }
+      } catch (e) {}
+      try {
+        webamp.store.dispatch({ type: "SET_VOLUME", volume: vol });
+      } catch (e) {}
+    }
+
+    function bindWebampVolumeTracking(webamp) {
+      if (!webamp || !webamp.store || webamp._cdmagVolumeBound) return;
+      webamp._cdmagVolumeBound = true;
+      // Стартуем с нашего значения, чтобы дефолт Webamp (~78%) не перезаписал storage
+      let lastVol = getStoredVolume();
+      webamp.store.subscribe(() => {
+        try {
+          const media = webamp.store.getState().media || {};
+          const v = media.volume;
+          if (typeof v === "number" && v !== lastVol) {
+            lastVol = v;
+            setStoredVolume(v);
+          }
+        } catch (e) {}
+      });
+    }
+
     function initAutoplayToggle() {
       const check = document.getElementById("autoplay-check");
       if (!check) return;
 
       try {
-        autoplayEnabled = localStorage.getItem(AUTOPLAY_KEY) === "1";
+        const stored = localStorage.getItem(AUTOPLAY_KEY);
+        // Нет записи — Auto включён по умолчанию
+        if (stored === null) {
+          autoplayEnabled = true;
+          localStorage.setItem(AUTOPLAY_KEY, "1");
+        } else {
+          autoplayEnabled = stored === "1";
+        }
       } catch (e) {
-        autoplayEnabled = false;
+        autoplayEnabled = true;
       }
       check.checked = autoplayEnabled;
 
@@ -1033,6 +1097,12 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
           }
         }
 
+        // Громкость после треков: иначе дефолт Webamp (~78%) перебивает наш 20%
+        applyWebampVolume(webampInstance);
+        setTimeout(() => applyWebampVolume(webampInstance), 50);
+        setTimeout(() => applyWebampVolume(webampInstance), 200);
+        bindWebampVolumeTracking(webampInstance);
+
         // Fallback: перехват клика по Play, если трек ещё не выбран
         bindPlayStartsFirstTrack(host);
 
@@ -1050,6 +1120,9 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
             if (isAutoplayOn()) webampInstance.setTracksToPlay(formattedTracks);
             else webampInstance.appendTracks(formattedTracks);
           } catch (e) {}
+          applyWebampVolume(webampInstance);
+          setTimeout(() => applyWebampVolume(webampInstance), 50);
+          bindWebampVolumeTracking(webampInstance);
           bindPlayStartsFirstTrack(host);
           ensureMarqueeUnicodeFix();
         });
