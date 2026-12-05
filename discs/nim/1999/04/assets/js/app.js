@@ -117,21 +117,28 @@ document.querySelector('.kick').addEventListener('click',showMsg);
 document.querySelector('.bonus').addEventListener('click',function(){reset();stage.classList.add('is-bonus');setBonusOpen(true)});
 dim.addEventListener('click',hideMsg);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){viewer.classList.remove('is-open');closePlayer();hideMsg()}});
+function startSplash(withApi){
+if(!player.classList.contains('is-splash'))return;
+var f=play('https://vk.ru/video_ext.php?oid=-240437459&id=456239153&hash=ec1978feb1959df2&hd=3&autoplay=1'+(withApi?'&js_api=1':''));
+if(!withApi)return;
+var done=false;
+function finish(){
+if(done)return;
+done=true;
+setTimeout(function(){if(player.contains(f))closePlayer()},2000);
+}
+var vp=VK.VideoPlayer(f);
+vp.on('ended',finish);
+vp.on('timeupdate',function(st){if(st&&st.duration>0&&st.time>=st.duration-0.5)finish()});
+}
 try{
 if(!sessionStorage.getItem('nim-1999-04-splash')){
 sessionStorage.setItem('nim-1999-04-splash','1');
-player.classList.add('is-splash');
-var sf=play('https://vk.ru/video_ext.php?oid=-240437459&id=456239153&hash=ec1978feb1959df2&hd=3&autoplay=1&js_api=1');
+player.classList.add('is-splash','is-open');
 var api=document.createElement('script');
 api.src='https://vk.ru/js/api/videoplayer.js';
-api.onload=function(){
-try{
-if(!player.contains(sf))return;
-VK.VideoPlayer(sf).on('ended',function(){
-setTimeout(function(){if(player.contains(sf))closePlayer()},2000);
-});
-}catch(e){}
-};
+api.onload=function(){startSplash(true)};
+api.onerror=function(){startSplash(false)};
 document.head.appendChild(api);
 }
 }catch(e){}
