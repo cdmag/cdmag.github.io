@@ -146,11 +146,22 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
 
     // ── Пауза Webamp на время VK-видео внутри диска ─────────────────────────
     // Диск шлёт postMessage { type: "cdmag:video", state: "begin"|"end", key }.
-    // Пока есть хотя бы одно активное видео (videoHolds), музыка стоит на паузе
-    // и автоплей нового Webamp откладывается до конца видео.
+    // Пока есть хотя бы одно активное видео (videoHolds), музыка стоит на паузе.
+    //
+    // Нюансы Webamp, из-за которых всё устроено так:
+    //  • webamp.pause() — ПЕРЕКЛЮЧАТЕЛЬ: вне статуса PLAYING он запускает музыку.
+    //    Поэтому паузим только напрямую и только когда статус PLAYING.
+    //  • Статус PLAYING появляется лишь после буферизации файла, а после загрузки
+    //    Webamp сам вызывает play(). Поставить на паузу «в полёте» нельзя.
+    // Поэтому автоплей стартует не сразу, а когда диск загрузился (его сплэш
+    // успел объявить видео) либо по таймауту.
+    const AUTOSTART_MAX_WAIT_MS = 3000;
     const videoHolds = new Set();
     let resumeAfterVideo = false;  // музыка играла, когда началось видео
-    let autostartDeferred = false; // автоплей отложен, т.к. видео уже шло
+    let autostartDeferred = false; // автоплей ждёт загрузки диска / конца видео
+    let autoplayInFlight = false;  // старт дан, но Webamp ещё не начал играть
+    let discReady = true;          // загрузился ли документ диска в iframe
+    let autostartTimer = null;
 
     function getWebampStatus() {
       try {
@@ -166,10 +177,10 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
     }
 
     function pauseWebampForVideo() {
-      if (!webampInstance) return;
       try {
-        if (typeof webampInstance.pause === "function") webampInstance.pause();
-        else if (webampInstance.store) webampInstance.store.dispatch({ type: "PAUSE" });
+        if (webampInstance && webampInstance.store && getWebampStatus() === "PLAYING") {
+          webampInstance.store.dispatch({ type: "PAUSE" });
+        }
       } catch (e) {}
     }
 
@@ -181,6 +192,9 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
       if (getWebampStatus() === "PLAYING") {
         resumeAfterVideo = true;
         pauseWebampForVideo();
+      } else if (autoplayInFlight) {
+        // Старт уже дан, трек ещё грузится: паузу поставит watchAutoplayStart
+        resumeAfterVideo = true;
       }
     }
 
@@ -189,6 +203,7 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
       const needStart = autostartDeferred && isAutoplayOn();
       resumeAfterVideo = false;
       autostartDeferred = false;
+      clearTimeout(autostartTimer);
       if (needResume || needStart) startWebampPlaybackIfPossible();
     }
 
@@ -206,18 +221,68 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
       } else {
         resumeAfterVideo = false;
         autostartDeferred = false;
+        clearTimeout(autostartTimer);
       }
     }
 
-    // Автоплей новых треков, но не поверх идущего видео
-    function loadWebampTracks(tracks) {
-      if (isAutoplayOn() && videoHolds.size === 0) {
-        webampInstance.setTracksToPlay(tracks);
-      } else {
-        webampInstance.appendTracks(tracks);
-        if (isAutoplayOn()) autostartDeferred = true;
-      }
+    // Если видео началось, пока трек автоплея ещё грузился: как только Webamp
+    // начнёт играть — ставим на паузу (небольшая задержка, чтобы Webamp успел
+    // закончить собственный play()).
+    function watchAutoplayStart() {
+      const webamp = webampInstance;
+      if (!webamp || !webamp.store) return;
+      autoplayInFlight = true;
+      const unsubscribe = webamp.store.subscribe(() => {
+        if (webamp !== webampInstance || !autoplayInFlight) {
+          unsubscribe();
+          return;
+        }
+        if (getWebampStatus() !== "PLAYING") return;
+        autoplayInFlight = false;
+        unsubscribe();
+        if (videoHolds.size > 0) {
+          resumeAfterVideo = true;
+          setTimeout(() => {
+            if (videoHolds.size > 0) pauseWebampForVideo();
+          }, 80);
+        }
+      });
     }
+
+    function tryAutostart() {
+      if (!autostartDeferred || !discReady || videoHolds.size > 0) return;
+      if (!isAutoplayOn() || !webampInstance) return;
+      autostartDeferred = false;
+      clearTimeout(autostartTimer);
+      startWebampPlaybackIfPossible();
+      watchAutoplayStart();
+    }
+
+    // Треки кладём в плейлист сразу, а сам автоплей запускаем, когда диск
+    // загрузился и убедились, что видео не идёт.
+    function loadWebampTracks(tracks) {
+      webampInstance.appendTracks(tracks);
+      if (!isAutoplayOn()) return;
+      autostartDeferred = true;
+      clearTimeout(autostartTimer);
+      autostartTimer = setTimeout(() => {
+        discReady = true;
+        tryAutostart();
+      }, AUTOSTART_MAX_WAIT_MS);
+      tryAutostart();
+    }
+
+    // Документ диска загрузился (его скрипты уже выполнились и могли объявить видео)
+    document.addEventListener("load", (e) => {
+      const t = e.target;
+      if (!t || t.id !== "disc-frame") return;
+      const src = t.getAttribute("src") || "";
+      if (!src || src === "about:blank") return;
+      setTimeout(() => {
+        discReady = true;
+        tryAutostart();
+      }, 60);
+    }, true);
 
     window.addEventListener("message", (e) => {
       const frame = document.getElementById("disc-frame");
@@ -819,6 +884,7 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
       }
 
       resetVideoHolds(false);
+      discReady = false;
       document.getElementById("disc-frame").src = rootAssetUrl(disc.path);
 
       const coverImg = document.getElementById("cover-img");
@@ -1115,6 +1181,8 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
 
       resumeAfterVideo = false;
       autostartDeferred = false;
+      autoplayInFlight = false;
+      clearTimeout(autostartTimer);
       container.innerHTML = "";
       const host = document.createElement("div");
       host.id = "webamp-host";
