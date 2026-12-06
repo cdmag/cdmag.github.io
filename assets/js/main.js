@@ -144,6 +144,91 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
       } catch (e) {}
     }
 
+    // ── Пауза Webamp на время VK-видео внутри диска ─────────────────────────
+    // Диск шлёт postMessage { type: "cdmag:video", state: "begin"|"end", key }.
+    // Пока есть хотя бы одно активное видео (videoHolds), музыка стоит на паузе
+    // и автоплей нового Webamp откладывается до конца видео.
+    const videoHolds = new Set();
+    let resumeAfterVideo = false;  // музыка играла, когда началось видео
+    let autostartDeferred = false; // автоплей отложен, т.к. видео уже шло
+
+    function getWebampStatus() {
+      try {
+        if (!webampInstance) return null;
+        return (
+          (typeof webampInstance.getMediaStatus === "function" && webampInstance.getMediaStatus()) ||
+          (typeof webampInstance.getPlayerMediaStatus === "function" && webampInstance.getPlayerMediaStatus()) ||
+          null
+        );
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function pauseWebampForVideo() {
+      if (!webampInstance) return;
+      try {
+        if (typeof webampInstance.pause === "function") webampInstance.pause();
+        else if (webampInstance.store) webampInstance.store.dispatch({ type: "PAUSE" });
+      } catch (e) {}
+    }
+
+    function onVideoBegin(key) {
+      const first = videoHolds.size === 0;
+      videoHolds.add(key);
+      if (!first) return;
+      resumeAfterVideo = false;
+      if (getWebampStatus() === "PLAYING") {
+        resumeAfterVideo = true;
+        pauseWebampForVideo();
+      }
+    }
+
+    function resumeWebampAfterVideo() {
+      const needResume = resumeAfterVideo;
+      const needStart = autostartDeferred && isAutoplayOn();
+      resumeAfterVideo = false;
+      autostartDeferred = false;
+      if (needResume || needStart) startWebampPlaybackIfPossible();
+    }
+
+    function onVideoEnd(key) {
+      if (key == null) videoHolds.clear();
+      else videoHolds.delete(key);
+      if (videoHolds.size === 0) resumeWebampAfterVideo();
+    }
+
+    // Диск закрыт/сменён: активных видео больше нет. resume=true — вернуть музыку.
+    function resetVideoHolds(resume) {
+      videoHolds.clear();
+      if (resume) {
+        resumeWebampAfterVideo();
+      } else {
+        resumeAfterVideo = false;
+        autostartDeferred = false;
+      }
+    }
+
+    // Автоплей новых треков, но не поверх идущего видео
+    function loadWebampTracks(tracks) {
+      if (isAutoplayOn() && videoHolds.size === 0) {
+        webampInstance.setTracksToPlay(tracks);
+      } else {
+        webampInstance.appendTracks(tracks);
+        if (isAutoplayOn()) autostartDeferred = true;
+      }
+    }
+
+    window.addEventListener("message", (e) => {
+      const frame = document.getElementById("disc-frame");
+      if (!frame || e.source !== frame.contentWindow) return;
+      if (e.origin !== window.location.origin) return;
+      const d = e.data;
+      if (!d || d.type !== "cdmag:video") return;
+      if (d.state === "begin") onVideoBegin(String(d.key || "video"));
+      else if (d.state === "end") onVideoEnd(d.key == null ? null : String(d.key));
+    });
+
     document.addEventListener("DOMContentLoaded", () => {
       const selectBtn = document.getElementById("select-btn");
       const logoBtn = document.getElementById("logo-btn");
@@ -423,6 +508,7 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
       }
       currentDiscAspect = 1600 / 1200;
       applyViewportSize(currentDiscAspect);
+      resetVideoHolds(true);
       document.getElementById("disc-frame").src = "about:blank";
 
       const menu = document.getElementById("dropdown-menu");
@@ -550,6 +636,7 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
         setLegalCollapsed(true);
         setSidebarExpanded(false);
       }
+      resetVideoHolds(false);
       document.getElementById("disc-frame").src = "about:blank";
       destroyPlayers();
       applyViewportSize(currentDiscAspect);
@@ -731,6 +818,7 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
         applyViewportSize(currentDiscAspect);
       }
 
+      resetVideoHolds(false);
       document.getElementById("disc-frame").src = rootAssetUrl(disc.path);
 
       const coverImg = document.getElementById("cover-img");
@@ -1025,6 +1113,8 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
         duration: t.duration
       }));
 
+      resumeAfterVideo = false;
+      autostartDeferred = false;
       container.innerHTML = "";
       const host = document.createElement("div");
       host.id = "webamp-host";
@@ -1081,20 +1171,12 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
         setTimeout(applyWebampScale, 50);
         setTimeout(applyWebampScale, 200);
 
-        if (isAutoplayOn()) {
-          // PLAY-режим: один запрос + воспроизведение первого трека
-          try {
-            webampInstance.setTracksToPlay(formattedTracks);
-          } catch (e) {
-            console.warn("Webamp autoplay:", e);
-          }
-        } else {
-          // NONE-режим: только список в плейлисте, без сетевых запросов
-          try {
-            webampInstance.appendTracks(formattedTracks);
-          } catch (e) {
-            console.warn("Webamp appendTracks:", e);
-          }
+        // PLAY-режим: один запрос + воспроизведение первого трека.
+        // NONE-режим (или идёт VK-видео): только список, без сетевых запросов.
+        try {
+          loadWebampTracks(formattedTracks);
+        } catch (e) {
+          console.warn("Webamp tracks:", e);
         }
 
         // Громкость после треков: иначе дефолт Webamp (~78%) перебивает наш 20%
@@ -1117,8 +1199,7 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
         webampInstance.renderWhenReady(host).then(() => {
           applyWebampScale();
           try {
-            if (isAutoplayOn()) webampInstance.setTracksToPlay(formattedTracks);
-            else webampInstance.appendTracks(formattedTracks);
+            loadWebampTracks(formattedTracks);
           } catch (e) {}
           applyWebampVolume(webampInstance);
           setTimeout(() => applyWebampVolume(webampInstance), 50);

@@ -1,3 +1,4 @@
+var CV = window.CDmagVideo || { begin: function () {}, end: function () {}, url: function (s) { return s; }, watch: function () {} };
 var CONTENT_SECTIONS = { 'btn-demos': 'demos', 'btn-files': 'files', 'btn-movies': 'movies', 'btn-cracks': 'cracks' };
 
 document.querySelectorAll('.hotspot').forEach(function (btn) {
@@ -154,8 +155,8 @@ var videoModal = document.getElementById('video-modal');
 var videoFrame = document.getElementById('video-frame');
 
 function playVideo(video) {
-  var src = 'https://vkvideo.ru/video_ext.php?oid=' + VK_OID +
-            '&id=' + video.id + '&hash=' + video.hash + '&hd=1&autoplay=1';
+  var src = CV.url('https://vkvideo.ru/video_ext.php?oid=' + VK_OID +
+            '&id=' + video.id + '&hash=' + video.hash + '&hd=1&autoplay=1');
 
   var iframe = document.createElement('iframe');
   iframe.src = src;
@@ -167,11 +168,14 @@ function playVideo(video) {
   videoFrame.innerHTML = '';
   videoFrame.appendChild(iframe);
   videoModal.classList.add('visible');
+  CV.begin('video');
+  CV.watch(iframe, 'video');
 }
 
 function closeVideoModal() {
   videoModal.classList.remove('visible');
   videoFrame.innerHTML = '';
+  CV.end();
 }
 
 videoModal.addEventListener('click', closeVideoModal);

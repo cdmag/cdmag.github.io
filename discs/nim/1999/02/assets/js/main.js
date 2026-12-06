@@ -1,3 +1,4 @@
+var CV = window.CDmagVideo || { begin: function () {}, end: function () {}, url: function (s) { return s; }, watch: function () {} };
 /**
  * Дисковая оболочка «Навигатор Игрового Мира» 1999 #2
  * Основной интерактивный сценарий интерфейса
@@ -168,6 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeVideoModal() {
+    CV.end();
     if (videoModalOverlay) {
       videoModalOverlay.classList.remove('open');
       if (videoFrameWrapper) {
@@ -180,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!videoModalOverlay || !videoFrameWrapper) return;
     videoFrameWrapper.innerHTML = `
       <iframe
-        src="${videoUrl}"
+        src="${CV.url(videoUrl)}"
         width="100%"
         height="100%"
         allow="autoplay; encrypted-media; fullscreen; picture-in-picture;"
@@ -190,6 +192,8 @@ document.addEventListener('DOMContentLoaded', () => {
       ></iframe>
     `;
     videoModalOverlay.classList.add('open');
+    CV.begin('video');
+    CV.watch(videoFrameWrapper.querySelector('iframe'), 'video');
   }
 
   function showToast() {

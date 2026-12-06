@@ -1,3 +1,4 @@
+var CV = window.CDmagVideo || { begin: function () {}, end: function () {}, url: function (s) { return s; }, watch: function () {} };
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 Promise.all([document.fonts.load('400 16px Michroma','Aa'),document.fonts.load('400 16px Arimo','Аа'),document.fonts.load('700 16px Arimo','Аа'),document.fonts.load('400 16px Arimo','Aa'),document.fonts.load('700 16px Arimo','Aa'),document.fonts.load('400 16px "Russo One"','Аа')]).catch(function(){}).finally(function(){document.documentElement.classList.add('fonts-ready')});
 var P='assets/img/content/';
@@ -76,7 +77,7 @@ fill(b,lines);
 b.addEventListener('click',click);
 return b;
 }
-function closePlayer(){player.classList.remove('is-open','is-splash');player.textContent=''}
+function closePlayer(){player.classList.remove('is-open','is-splash');player.textContent='';CV.end()}
 function hideMsg(){clearTimeout(tm);dim.classList.remove('is-open');inst.classList.remove('is-msg')}
 function reset(){
 stage.classList.remove('is-demos','is-movies','is-files','is-bonus','has-sel','no-thumbs');
@@ -91,9 +92,10 @@ f.setAttribute('referrerpolicy','no-referrer');
 f.setAttribute('allow','autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;');
 f.setAttribute('frameborder','0');
 f.setAttribute('allowfullscreen','');
-f.src=src;
+f.src=CV.url(src);
 player.appendChild(f);
 player.classList.add('is-open');
+CV.begin('video');CV.watch(f,'video');
 return f;
 }
 function build(box,arr){arr.forEach(function(e){var b=mk(e.m,function(){select(e,b)});box.appendChild(b);items.push(b)})}
@@ -135,6 +137,7 @@ try{
 if(!sessionStorage.getItem('nim-1999-04-splash')){
 sessionStorage.setItem('nim-1999-04-splash','1');
 player.classList.add('is-splash','is-open');
+CV.begin('video');
 var api=document.createElement('script');
 api.src='https://vk.ru/js/api/videoplayer.js';
 api.onload=function(){startSplash(true)};

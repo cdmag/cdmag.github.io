@@ -1,3 +1,4 @@
+var CV = window.CDmagVideo || { begin: function () {}, end: function () {}, url: function (s) { return s; }, watch: function () {} };
 (function () {
   const caption = document.getElementById('caption');
   const credits = document.getElementById('credits');
@@ -174,10 +175,12 @@
 
   function openVideo(idx) {
     const v = videos[idx]; if (!v) return;
-    videoFrame.innerHTML = `<iframe src="${v.src}" referrerpolicy="no-referrer" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>`;
+    videoFrame.innerHTML = `<iframe src="${CV.url(v.src)}" referrerpolicy="no-referrer" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>`;
     videoModal.classList.add('is-open');
+    CV.begin('video');
+    CV.watch(videoFrame.querySelector('iframe'), 'video');
   }
-  function closeVideo() { videoModal.classList.remove('is-open'); videoFrame.innerHTML = ''; }
+  function closeVideo() { videoModal.classList.remove('is-open'); videoFrame.innerHTML = ''; CV.end(); }
 
   function openShot(src) {
     const img = new Image();
