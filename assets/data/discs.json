@@ -1250,5 +1250,25 @@
     "webamp_tracks": [],
     "note": "30 оцифровка. Пятый диск SBG - внезапно появляется упоротый комикс, сделанный из скриншотов к видеоигре (!). Сегодня смешно, а в 1996 году было вполне достижение. И в рекламе есть ролик Формозы, известной сети по продаже компьютеров, ныне закрытой.",
     "viewpage_description": "Седьмой номер SBG Magazine за 1996 год собрал на одном диске обзоры и материалы по тогдашним громким релизам: Daggerfall, Privateer II, Star Control III, Comanche III с Armored Fist II, Grand Prix II, Lords of the Realm II. Есть раздел с демо — от Diablo и Death Rally до Syndicate Wars, Screamer II и M.A.X. — плюс видеоролики к части игр, решения, читы и привычные рубрики вроде новостей, hardware и «старого доброго»."
+  },
+  {
+    "id": "si-1998-05",
+    "added": "2026-12-09",
+    "width": 1532,
+    "height": 1250,
+    "magazine": "si",
+    "magazine_title": "Страна игр",
+    "year": 1998,
+    "issue": "05",
+    "title": "Страна игр №05 (24) — Май 1998",
+    "path": "discs/si/1998/05/index.html",
+    "cover_image": "discs/si/1998/05/assets/img/cover.webp",
+    "magazine_url": "https://archive.org/details/Game_Land_1998-05-24",
+    "disc_image": "discs/si/1998/05/assets/img/disc.webp",
+    "download_iso": "",
+    "vk_playlist_url": "",
+    "webamp_tracks": [],
+    "note": "31 оцифровка. Ну, э-э-э... хороший набор демок? Эй, я тут пытаюсь хоть что-то сказать про этот диск!",
+    "viewpage_description": "Диск «Страны игр» за май 1998 года предлагает демоверсии нескольких заметных проектов того периода. Среди них — ролевой экшен Die by the Sword, стратегия Deadlock 2, отечественный «Звёздный Судья», приключение с Розовой Пантерой, культовые Vangers и авиасимулятор Longbow 2. В разделе софта — Internet Explorer 4.01, набор драйверов, патчей и тестов."
   }
 ]

@@ -1,0 +1,127 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.screen {
+  position: relative;
+  height: min(100vh, 100vw * 1250 / 1532);
+  width: min(100vw, 100vh * 1532 / 1250);
+  background: url('../img/ui/bg.webp') no-repeat center / 100% 100%;
+  image-rendering: auto;
+}
+/* Hotspots — 125×125 on 1532×1250 */
+.hot {
+  position: absolute;
+  width: 8.159%;
+  height: 10%;
+  cursor: pointer;
+  z-index: 10;
+}
+.hot-igry  { left: 1.1097%; top: 2.56%; }
+.hot-soft  { left: 1.1097%; top: 15.36%; }
+.hot-exit  { left: 86.945%; top: 84.56%; }
+
+/* Buttons (shown on hover) */
+.btn {
+  position: absolute;
+  width: 8.159%;
+  height: 10%;
+  display: none;
+  pointer-events: none;
+  z-index: 5;
+  image-rendering: auto;
+}
+.btn-igry  { left: 1.1097%; top: 2.56%; }
+.btn-soft  { left: 1.1097%; top: 15.36%; }
+.btn-exit  { left: 86.945%; top: 84.56%; }
+
+/* Text area — 475,257 937×729 */
+.text-area {
+  position: absolute;
+  left: 31.005%;
+  top: 20.56%;
+  width: 61.162%;
+  height: 58.32%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #00FF00;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 43px;
+  line-height: 1.5;
+  white-space: pre-line;
+  pointer-events: none;
+  z-index: 2;
+  padding: 0 2%;
+}
+.text-area.list-mode {
+  display: block;
+  pointer-events: auto;
+  font-family: "PT Sans", "Arial", sans-serif;
+  font-size: 39px;
+  color: #C8E0C8;
+  text-align: left;
+  white-space: normal;
+  padding: 3.5% 3.5% 3% 4%;
+  line-height: 1.55;
+  position: relative;
+}
+.games-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7em;
+  height: calc(100% - 1.8em);
+  align-content: start;
+}
+.games-list a {
+  color: #C8E0C8;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.games-list a:hover {
+  color: #00FF00;
+  text-decoration: underline;
+}
+.games-footer {
+  position: absolute;
+  right: 4%;
+  bottom: 3.2%;
+  color: #A0D0A0;
+  font-style: italic;
+  font-size: 0.85em;
+  pointer-events: none;
+}
+
+/* Popup */
+.popup-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  cursor: pointer;
+}
+.popup-overlay.show {
+  display: flex;
+}
+.popup-msg {
+  color: #00FF00;
+  font-family: "PT Sans", "Arial", sans-serif;
+  font-size: 39px;
+  text-align: center;
+  padding: 0.6em 1.2em;
+  background: rgba(0,40,0,0.85);
+  border: 2px solid #00AA00;
+  border-radius: 4px;
+  max-width: 70%;
+  line-height: 1.4;
+}
