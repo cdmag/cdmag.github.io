@@ -1,0 +1,88 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{display:grid;place-items:center}
+.stage{position:relative;width:min(100vw,calc(100vh*4/3));width:min(100vw,calc(100dvh*4/3));aspect-ratio:4/3;background:#000;overflow:hidden;container-type:inline-size;user-select:none}
+.line{position:absolute;left:2.28%;top:90.99%;width:95.6%;height:.63%;background:#7e7e7e;z-index:1}
+.screen{position:absolute;inset:0;display:none}
+.screen.active{display:block}
+.thumb{position:absolute;z-index:2}
+.thumb img,.thumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.thumb img{filter:grayscale(1)}
+.panel{position:absolute;z-index:3;display:none}
+.n{position:absolute;top:94.08%;z-index:4;font:900 2.86cqw/1 'Arial Black','Arial Black Gadget',Arimo,Arial,sans-serif;color:#9e9ea2;white-space:nowrap}
+.n:hover,.n.active{color:#72fa46}
+.n.active{text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.07em;text-decoration-skip-ink:none}
+.doom-img,.dlh-img{position:absolute;display:block;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.doom-img{left:47.4%;top:3.15%;width:50.35%;height:50.35%}
+.dlh-img{left:32.36%;top:14.05%;width:33.86%;height:35.43%}
+.dlh-h{position:absolute;left:0;top:4.28%;width:98.98%;text-align:center;font:900 4.33cqw/1 'Arial Black','Arial Black Gadget',Arimo,Arial,sans-serif;color:#9e9ea2;white-space:nowrap}
+.dlh-l{position:absolute;left:2.23%;top:13.91%;width:27cqw;text-align:right;font:700 1.84cqw/2.52cqw Arimo,Arial,sans-serif;color:#9e9ea2}
+.dlh-l:hover{color:#72fa46}
+.dlh-l p{white-space:pre-wrap}
+.dlh-c{position:absolute;left:32.36%;top:51.97%;width:33.86%;text-align:center;white-space:pre-wrap;font:400 1.84cqw/2.52cqw 'Courier New',Courier,'Liberation Mono',monospace;color:#b5b5b5}
+.t.r{left:69.4%}
+.t.r .d{width:30.5cqw;font-size:2.24cqw;line-height:2.68cqw}
+.ph{position:absolute;font:900 4.4cqw/1 'Arial Black','Arial Black Gadget',Arimo,Arial,sans-serif;color:#9e9ea2;white-space:nowrap}
+.pl,.pr{position:absolute;font:700 2.87cqw/4.41cqw Arimo,Arial,sans-serif;color:#9e9ea2}
+.pl{left:3.34%;top:13.35%}
+.pr{right:3.66%;top:48.99%;text-align:right}
+.pl div,.pr div{width:fit-content;height:4.41cqw;white-space:pre}
+.pr div{margin-left:auto}
+.pr div.two{height:auto;line-height:3.46cqw;padding-top:.47cqw}
+.pl div:hover,.pr div:hover,.th-i:hover{color:#72fa46}
+.th-p{position:absolute;left:5%;top:3.87%;width:90cqw;text-align:center;font:400 2.855cqw/3.62cqw Arimo,Arial,sans-serif;color:#9e9ea2}
+.th-i{position:absolute;transform:translateX(-50%);font:900 2.86cqw/1 'Arial Black','Arial Black Gadget',Arimo,Arial,sans-serif;color:#9e9ea2;white-space:nowrap}
+.t{position:absolute;left:2%;font:700 3.82cqw/1 Arimo,Arial,sans-serif;color:#9e9ea2;white-space:nowrap}
+.t:hover{color:#72fa46}
+.t .d{display:none;position:absolute;left:0;top:calc(100% + .51cqw);font:400 1.92cqw/2.52cqw Arimo,Arial,sans-serif;white-space:normal;color:#72fa46;pointer-events:none}
+.t .d b{font-weight:700}
+.t:hover .d{display:block}
+.dim{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .15s ease}
+.dim.on{opacity:1;pointer-events:auto}
+.dim .msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;border:.28cqw solid #72fa46;color:#72fa46;font:700 2.3cqw/1.3 Arimo,Arial,sans-serif;padding:1.6cqw 2.6cqw;text-align:center;max-width:70%}
+.stage.intro .n,.stage.intro .line{display:none}
+.splash-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lg-box{position:absolute;left:7.89%;top:11.26%;width:86.12%;height:63.16%;display:flex;flex-direction:column}
+.lg-bar{flex:0 0 1.667%;background:#9e9ea2}
+.lg-body{flex:1;position:relative;min-height:0}
+.lg-scroll{position:absolute;left:.47cqw;top:0;bottom:0;width:81.4cqw;overflow-y:scroll;scrollbar-width:none}
+.lg-scroll::-webkit-scrollbar{display:none}
+.lg-text{padding-top:.1cqw;font:400 1.92cqw/2.52cqw Arimo,Arial,sans-serif;color:#9e9ea2;text-align:justify;hyphens:manual}
+.lg-text p{margin:0 0 .3cqw}
+.lg-text p+p{text-indent:4.26cqw}
+.sb{position:absolute;right:0;top:.16cqw;bottom:0;width:2.21cqw;display:flex;flex-direction:column;background:#000;user-select:none}
+.sb-b{flex:0 0 2.21cqw;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath d='M7 2.5 12.5 8H9.5v4.5h-5V8H1.5z' fill='white' stroke='black'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.sb-b.down{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath d='M7 11.5 12.5 6H9.5V1.5h-5V6H1.5z' fill='white' stroke='black'/%3E%3C/svg%3E")}
+.sb-track{flex:1;position:relative;margin:.16cqw 0;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFUlEQVR4nAXBAQEAAACAEP9PF1CpMCnkBftM2nerAAAAAElFTkSuQmCC) 0 0/.3125cqw .3125cqw;image-rendering:pixelated}
+.sb-thumb{position:absolute;left:.16cqw;right:.16cqw;top:0;height:2.21cqw;background:#fff;box-shadow:0 0 0 .16cqw #000}
+.lg-q{position:absolute;left:0;width:100%;top:80.82%;text-align:center;font:400 1.92cqw/1 Arimo,Arial,sans-serif;color:#72fa46}
+.lg-btn{position:absolute;top:87.4%;transform:translateX(-50%);font:900 2.86cqw/1 'Arial Black','Arial Black Gadget',Arimo,Arial,sans-serif;color:#9e9ea2;white-space:nowrap}
+.lg-btn:hover{color:#72fa46}
+.n[data-s="demos"]{left:2.61%}
+.n[data-s="doom"]{left:16.79%}
+.n[data-s="dlh"]{left:29.07%}
+.n[data-s="patches"]{left:37.57%}
+.n[data-s="themes"]{left:54.99%}
+#btnExit{left:85.13%}
+.t-gl{top:3.87%}
+.t-leg{top:30.5%}
+.t-dos{top:47.27%}
+.t-3dfx{top:60.47%}
+.t-maps{top:70.54%}
+.t-gl .d,.t-leg .d,.t-dos .d{width:44cqw}
+.t-3dfx .d{width:85cqw}
+.t-maps .d{width:94cqw}
+.r-dlh{top:15.52%}
+.r-1698{top:34.6%}
+.r-psx1698{top:47.7%}
+.r-0199{top:59.12%}
+.r-psx0199{top:72.75%}
+.ph-l{left:3.24%;top:5%}
+.ph-r{right:3.4%;top:39.78%}
+.th-games{left:13.58%;top:36.43%}
+.th-video{left:44.69%;top:36.43%}
+.th-b5{left:81.06%;top:36.43%}
+.th-series{left:35.71%;top:48.16%}
+.th-anime{left:66.65%;top:48.16%}
+#btnYes{left:27.8%}
+#btnNo{left:70.78%}

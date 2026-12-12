@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Игромания — 1999 / 02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="stage intro" id="stage">
+  <div class="line"></div>
+  <div class="screen active" id="scrSplash"><canvas class="splash-cv" id="splashCv" width="1600" height="1200"></canvas></div>
+  <div class="screen" id="scrLegal">
+    <div class="lg-box">
+      <div class="lg-bar"></div>
+      <div class="lg-body">
+        <div class="lg-scroll" id="lgScroll"><div class="lg-text" id="lgText"></div></div>
+        <div class="sb" id="lgSb"><div class="sb-b up" id="sbUp"></div><div class="sb-track" id="sbTrack"><div class="sb-thumb" id="sbThumb"></div></div><div class="sb-b down" id="sbDown"></div></div>
+      </div>
+      <div class="lg-bar"></div>
+    </div>
+    <div class="lg-q">Вы согласны со всеми пунктами данного соглашения</div>
+    <div class="lg-btn" id="btnYes">ДА</div>
+    <div class="lg-btn" id="btnNo">НЕТ</div>
+  </div>
+  <div class="screen" id="scrDemos">
+    <canvas class="panel" id="panel"></canvas>
+  </div>
+  <div class="screen" id="scrDoom">
+    <img class="doom-img" src="assets/img/content/doom.webp" alt="DOOM II" draggable="false">
+    <div class="t t-gl"><span>glDoom</span><div class="d">версия с поддержкой OpenGL. Требует для своей работы 3D-ускорителя, с установленными OpenGL драйверами, а также мощного компьютера. При этом вы получаете графику почти как в UNREAL! Картинка больше не распадается на пиксели!</div></div>
+    <div class="t t-leg"><span>DooM LEGACY</span><div class="d">новая версия уже известной вам переработки, исправлены многие ошибки, увеличено быстродействие</div></div>
+    <div class="t t-dos"><span>DOSDoom v0.65</span><div class="d">еще одна разработка под DOS. Поддерживает разрешения до 1600 точек</div></div>
+    <div class="t t-3dfx"><span>Doom Legacy 3Dfx beta</span><div class="d">учтите, что это очень ранняя бета, и она чаще падает, чем работает :-)</div></div>
+    <div class="t t-maps"><span>Карты для DOOM</span><div class="d">карты можно подцепить уже находясь в игре консольной командой <b>map map.wad</b> где map.wad - название карты, которую вы хотите подгрузить. Однако, иногда это не срабатывает. Тогда необходимо выйти из игры и запустить ее из командной строки <b>doom -file map.wad</b> где doom - это название исполняемого модуля игры (doom3 или dosdoom), а map.wad - название карты.</div></div>
+  </div>
+  <div class="screen" id="scrDlh">
+    <div class="dlh-h">DIRTY LITTLE HELPER '98</div>
+    <div class="dlh-l"><p>На этом диске мы, как и обещали, публикуем дополнения к базе DLH '98.&nbsp;</p><p>Очень важным при обновлении является строгий порядок  установки дополнений.</p><p>Первыми необходимо установить базы с номером 1698 - это последние за прошедший год.&nbsp;</p><p>А уж затем ставить апдейты с номерами 0199.&nbsp;</p><p>В дальнейшем придерживайтесь&nbsp;</p><p>такого же порядка.&nbsp;</p><p>Т.е. следующими вы поставите базы с номером 0299, которые найдете&nbsp;</p><p>на нашем&nbsp;</p><p>следующем диске.</p></div>
+    <img class="dlh-img" src="assets/img/content/dlh.webp" alt="Dirty Little Helper '98" draggable="false">
+    <div class="dlh-c">Dirty Little Helper '98 -
+the ultimate cheats database (c) copyright 1998 by Bernd Wolffgramm and Peter Lieven
+Interface version:
+1.01b  (Dec-10-98)
+Issue: January 1999 #1 (PC) (Jan-4-98)
+All rights reserved.
+Visit http://dlh.net for database updates.</div>
+    <div class="t r r-dlh"><span>DLH '98</span><div class="d">сама база, специально <br>для тех, кому не досталось диска в прошлом месяце</div></div>
+    <div class="t r r-1698"><span>1698_dlm</span><div class="d">апдейт игр для РС, ставится первым</div></div>
+    <div class="t r r-psx1698"><span>psx_1698</span><div class="d">апдейт игр для Рlaystation</div></div>
+    <div class="t r r-0199"><span>0199_dlm</span><div class="d">апдейт игр для РС, ставится обязательно после 1698!</div></div>
+    <div class="t r r-psx0199"><span>psx_0199</span><div class="d">апдейт игр для Рlaystation</div></div>
+  </div>
+  <div class="screen" id="scrPatches">
+    <div class="ph ph-l">PATCHES</div>
+    <div class="pl"><div>European Air War</div><div>King's Quest: Mask of Eternity</div><div>Sin</div><div>Dominion  Storm Over Gift3</div><div>Diablo</div><div>Descent  FreeSpace</div><div>Grim Fandango</div><div>Unreal Update</div><div>Gangsters</div><div>Wargasm</div><div>Warhammer 2000: Chaos Gate</div><div>Half_Life</div><div>Caesar III</div></div>
+    <div class="ph ph-r">DRIVERS</div>
+    <div class="pr"><div>DirectX 6.0 rus</div><div>DirectX 6.0 eng</div><div>3Dfx Voodoo  for Win95/98</div><div>3Dfx Voodoo  for Win NT 4.0</div><div>Voodoo2 Drivers for Win95/98</div><div class="two">3Dfx Voodoo2 Reference<br>Drivers for Win95/98</div></div>
+  </div>
+  <div class="screen" id="scrThemes">
+    <div class="th-p">По многочисленным просьбам читателей мы еще раз приводим коллекцию тем для Windows 95/98. Для их установки необходимо воспользоваться панелью управления "Темы рабочего стола" (Desktop Themes)</div>
+    <div class="th-i th-games">ИГРЫ</div>
+    <div class="th-i th-video">ВИДЕОФИЛЬМЫ</div>
+    <div class="th-i th-b5">ВАВИЛОН-5</div>
+    <div class="th-i th-series">ТЕЛЕСЕРИАЛЫ</div>
+    <div class="th-i th-anime">АНИМЕ</div>
+  </div>
+  <div class="dim" id="pop"><div class="msg">Все файлы доступны в образе диска</div></div>
+  <div class="n active" data-s="demos">DEMOS</div>
+  <div class="n" data-s="doom">DOOM</div>
+  <div class="n" data-s="dlh">DLH</div>
+  <div class="n" data-s="patches">PATCHES</div>
+  <div class="n" data-s="themes">THEMES</div>
+  <div class="n" id="btnExit">ВЫХОД</div>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
