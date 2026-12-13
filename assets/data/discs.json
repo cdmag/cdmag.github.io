@@ -1310,5 +1310,202 @@
     "webamp_tracks": [],
     "note": "33 оцифровка. Ролик Freespace удалось извлечь из оригинального формата - пока вроде самая четкая картинка из всех, что мне попадались!",
     "viewpage_description": "Июньский демодиск «Страны Игр» 1998 года предлагает попробовать гонки (F1 Racing, Redline Racer), космический симулятор FreeSpace, платформер Croc, стратегии Industry Giant и Dominion: Storm, а также российские «Дальнобойщики» и «Аллоды». В разделе видео — ролики FreeSpace, WarGames и Preservation: Battle of the Ancients. Дополнительно патчи, материалы по StarCraft и Internet Explorer 4.01."
+  },
+  {
+    "id": "gameexe-1998-12",
+    "added": "2026-12-13",
+    "width": 1600,
+    "height": 1200,
+    "magazine": "gameexe",
+    "magazine_title": "Game.EXE",
+    "year": 1998,
+    "issue": "12",
+    "title": "Game.EXE №12 — Декабрь 1998",
+    "path": "/discs/game-exe/1998/12/index.html",
+    "cover_image": "/discs/game-exe/1998/12/assets/img/cover.webp",
+    "magazine_url": "https://archive.org/details/Game.EXE_12_1998",
+    "disc_image": "/discs/game-exe/1998/12/assets/img/disc.webp",
+    "download_iso": "",
+    "vk_playlist_url": "https://vk.ru/music/playlist/-240437459_20_689a672923cc638b15",
+    "webamp_tracks": [
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Never Get Outta The Car"
+    },
+    "url": "music/game-exe/1998/12/track_02.opus",
+    "duration": 154
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Skeeter Gettin' Medieval"
+    },
+    "url": "music/game-exe/1998/12/track_03.opus",
+    "duration": 125
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Revenge Rocco Style"
+    },
+    "url": "music/game-exe/1998/12/track_04.opus",
+    "duration": 167
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Interlude"
+    },
+    "url": "music/game-exe/1998/12/track_05.opus",
+    "duration": 152
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "The T'aint"
+    },
+    "url": "music/game-exe/1998/12/track_06.opus",
+    "duration": 143
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Pimp Like Me"
+    },
+    "url": "music/game-exe/1998/12/track_07.opus",
+    "duration": 90
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Vigilante Shuffle"
+    },
+    "url": "music/game-exe/1998/12/track_08.opus",
+    "duration": 119
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Just Call Me Daddy"
+    },
+    "url": "music/game-exe/1998/12/track_09.opus",
+    "duration": 118
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Desert Sky Groove"
+    },
+    "url": "music/game-exe/1998/12/track_10.opus",
+    "duration": 147
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Macadamia Medley (Excerpt 1)"
+    },
+    "url": "music/game-exe/1998/12/track_11.opus",
+    "duration": 129
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Henshin V3"
+    },
+    "url": "music/game-exe/1998/12/track_12.opus",
+    "duration": 133
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Mission Code B.F.A.M."
+    },
+    "url": "music/game-exe/1998/12/track_13.opus",
+    "duration": 136
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Macadamia Medley (Excerpt 2)"
+    },
+    "url": "music/game-exe/1998/12/track_14.opus",
+    "duration": 151
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Ovum Bisquit (remix)"
+    },
+    "url": "music/game-exe/1998/12/track_15.opus",
+    "duration": 57
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Malochio Down"
+    },
+    "url": "music/game-exe/1998/12/track_16.opus",
+    "duration": 60
+  },
+  {
+    "metaData": {
+      "artist": "Interstate '76",
+      "title": "Main Theme"
+    },
+    "url": "music/game-exe/1998/12/track_17.opus",
+    "duration": 60
+  },
+  {
+    "metaData": {
+      "artist": "Clint Bajakian",
+      "title": "Outlaws"
+    },
+    "url": "music/game-exe/1998/12/1-02_-_outlaws.opus",
+    "duration": 199
+  },
+  {
+    "metaData": {
+      "artist": "Clint Bajakian",
+      "title": "Sanctuary"
+    },
+    "url": "music/game-exe/1998/12/1-03_-_sanctuary.opus",
+    "duration": 260
+  },
+  {
+    "metaData": {
+      "artist": "Clint Bajakian",
+      "title": "The Shack"
+    },
+    "url": "music/game-exe/1998/12/1-04_-_the_shack.opus",
+    "duration": 230
+  },
+  {
+    "metaData": {
+      "artist": "Clint Bajakian",
+      "title": "Anna's Theme"
+    },
+    "url": "music/game-exe/1998/12/1-05_-_anna_s_theme.opus",
+    "duration": 233
+  },
+  {
+    "metaData": {
+      "artist": "Clint Bajakian",
+      "title": "The Train"
+    },
+    "url": "music/game-exe/1998/12/1-07_-_the_train.opus",
+    "duration": 224
+  },
+  {
+    "metaData": {
+      "artist": "Clint Bajakian",
+      "title": "Sanchez The Outlaw"
+    },
+    "url": "music/game-exe/1998/12/1-08_-_sanchez_the_outlaw.opus",
+    "duration": 215
+  }
+],
+    "note": "34 оцифровка. Абсолютный УЧУ-момент. 1) Нет, это не я зашакалил в ноль картинки, это так в оригинале было! Берегите свои глаза. 2) Стилизация под первый Квейк впечатляет! Еще бы анимация побыстрее была... 3) Первый выпуск, где ЕХЕ начали вставлять буквально рекламу при открытии отдельных разделов! 4) Музыка теперь будет из хитовых игр. Я бы офигел от такого завершения 98го, в хорошем смысле.",
+    "viewpage_description": "Декабрьский диск Game.EXE 1998 года собран в самый разгар сезона больших релизов. На нём демо-версии Thief: The Dark Project, Anno 1602, Star Wars: Rogue Squadron 3D, Redguard, The Settlers 3 и Descent 3, а также русская приключенческая игра «Братья Пилоты». Отдельный раздел отдан патчам для только что вышедших хитов: Half-Life, Fallout 2, Tomb Raider III, SiN, Blood II и Need for Speed III. Оболочка с шлюзовыми дверями почти как из первого Quake сама по себе приятное зрелище."
   }
 ]
