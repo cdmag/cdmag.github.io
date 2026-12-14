@@ -1,0 +1,155 @@
+@font-face{
+  font-family:"NaviBrushRu";
+  src:url("../fonts/navibrush-ru.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"NaviBrushEn";
+  src:url("../fonts/navibrush-eng.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+
+/* Сцена 4:3, занимает всю высоту окна, пропорции сохраняются; все размеры внутри в cqw */
+.stage{
+  position:relative;
+  width:min(100vw, calc(100vh * 4 / 3));
+  width:min(100vw, calc(100dvh * 4 / 3));
+  aspect-ratio:4 / 3;
+  flex:none;
+  container-type:inline-size;
+  background:#000 url("../img/ui/bg.webp") center / 100% 100% no-repeat;
+  --accent:#f43c0e;
+  font-family:"NaviBrushRu","Comic Sans MS",sans-serif;
+  color:#1a1a1a;
+}
+
+.mags{
+  position:absolute;left:6.5cqw;top:10.5cqw;width:44cqw;height:auto;
+  display:block;user-select:none;
+  aspect-ratio:695 / 835;
+}
+
+.logo{
+  position:absolute;left:54.3cqw;top:13.5cqw;width:35cqw;
+  --logo-fill:var(--accent);
+  --logo-outline:#2b0d05;
+  --logo-shadow:#2b0d05;
+  --logo-shadow-x:14px;--logo-shadow-y:14px;
+}
+.logo-svg{display:block;width:100%;height:auto;overflow:visible}
+
+.text{
+  position:absolute;left:46.7cqw;width:50cqw;top:27cqw;
+  margin:0;text-align:center;text-transform:uppercase;
+  font-size:1.55cqw;line-height:1.12;
+  white-space:nowrap;
+}
+.text .ln{display:block}
+
+.num{
+  position:relative;display:block;
+  font:900 5.8cqw/1 "Montserrat","Arial Black",Impact,sans-serif;
+  color:var(--accent);
+  margin:0.3cqw 0 0.2cqw;
+}
+.num::before{ /* мазок краски за цифрами */
+  content:"";position:absolute;z-index:-1;
+  left:50%;top:50%;width:11.5cqw;height:3.1cqw;
+  transform:translate(-50%,-42%) rotate(-5deg);
+  border-radius:50%;
+  background:radial-gradient(ellipse at 40% 50%,rgba(120,120,135,.38),rgba(150,150,165,.22) 60%,rgba(170,170,185,0) 100%);
+  filter:blur(.25cqw);
+}
+.text{isolation:isolate}
+
+.menu{
+  position:absolute;left:0;right:0;top:69.6cqw;
+  display:flex;justify-content:center;align-items:center;gap:3.6cqw;
+}
+.menu button{
+  appearance:none;background:none;border:0;margin:0;padding:.4cqw .6cqw;
+  font:inherit;font-family:"NaviBrushEn","Comic Sans MS",sans-serif;font-size:3.6cqw;line-height:1;letter-spacing:.02em;
+  text-transform:uppercase;white-space:nowrap;
+  color:#c9c9c1;cursor:pointer;
+  transition:color .15s ease,text-shadow .15s ease;
+}
+.menu button:hover{color:#fff;text-shadow:0 0 .8cqw rgba(255,255,255,.35)}
+.menu button:focus-visible{color:#fff;outline:.15cqw dotted #fff;outline-offset:.2cqw}
+
+/* ===== Раздел Demos ===== */
+.demos,.movies,.files{display:none}
+.stage[data-screen="demos"] .demos,
+.stage[data-screen="movies"] .movies,
+.stage[data-screen="files"] .files{display:block}
+.stage[data-screen="demos"] .mags,
+.stage[data-screen="demos"] .text,
+.stage[data-screen="movies"] .mags,
+.stage[data-screen="movies"] .text,
+.stage[data-screen="files"] .mags,
+.stage[data-screen="files"] .text{display:none}
+.stage[data-screen="demos"] .logo,
+.stage[data-screen="movies"] .logo,
+.stage[data-screen="files"] .logo{
+  --logo-fill:#ececf0;--logo-outline:#dcdce2;--logo-shadow:#d2d2d9;
+}
+.menu button.active{color:#fff;text-shadow:0 0 1cqw rgba(255,255,255,.55);cursor:default}
+.menu.in-section button:not(.active){color:#8a8a84}
+.menu.in-section button:not(.active):hover{color:#fff}
+
+.d-list{position:absolute;left:11cqw;top:17.9cqw;margin:0;padding:0;list-style:none}
+.d-list button{
+  display:block;appearance:none;background:none;border:0;margin:0;padding:0;
+  font:inherit;font-family:"NaviBrushEn","Comic Sans MS",sans-serif;font-size:2cqw;line-height:3.13cqw;height:3.13cqw;
+  text-align:left;text-transform:uppercase;white-space:nowrap;
+  color:#1a1a1a;cursor:pointer;transition:color .12s ease;
+}
+.d-list button:hover{color:#5a5a5a}
+.d-list button[aria-current="true"]{color:var(--accent)}
+.d-list button:focus-visible,.install:focus-visible{outline:.15cqw dotted #1a1a1a;outline-offset:.2cqw}
+
+.d-info{
+  position:absolute;left:51cqw;top:27cqw;width:38cqw;
+  display:none;
+  font-family:"Arimo","Arial","Liberation Sans",sans-serif;font-size:1.65cqw;line-height:1.9cqw;color:#111;
+}
+.d-info.open{display:block}
+.d-title{margin:0 0 .4cqw;font-size:2.1cqw;line-height:2.6cqw;font-weight:700}
+.d-meta div{overflow-wrap:anywhere}
+.d-desc{margin:1.9cqw 0 0;overflow-wrap:anywhere}
+.install{
+  position:absolute;left:24cqw;top:32.5cqw;margin:0;
+  appearance:none;background:none;border:0;padding:.4cqw .6cqw;
+  font-family:"NaviBrushEn","Comic Sans MS",sans-serif;font-size:2.9cqw;line-height:1;
+  text-transform:uppercase;color:#1a1a1a;cursor:pointer;transition:color .12s ease;
+}
+.install:hover{color:var(--accent)}
+
+.toast{
+  position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.45);opacity:0;visibility:hidden;cursor:pointer;
+  transition:opacity .15s ease,visibility .15s ease;
+}
+.toast.show{opacity:1;visibility:visible}
+.toast span{
+  max-width:80cqw;padding:2cqw 4cqw;text-align:center;text-wrap:balance;
+  font-size:3.4cqw;line-height:1.2;text-transform:uppercase;color:#1a1a1a;
+  background:rgba(255,255,255,.88);border-radius:1.4cqw;
+  box-shadow:0 0 3cqw 1.2cqw rgba(255,255,255,.5);
+}
+
+.d-desc.nometa{margin-top:0}
+/* ===== Раздел Movies и плеер ===== */
+.m-list{top:21.2cqw}
+.player{
+  position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.6);cursor:pointer;
+}
+.player.open{display:flex}
+.p-frame{
+  width:80cqw;aspect-ratio:16 / 9;background:#000;cursor:auto;
+  box-shadow:0 0 3cqw rgba(0,0,0,.7);
+}
+.p-frame iframe{display:block;width:100%;height:100%;border:0}

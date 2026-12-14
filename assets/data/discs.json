@@ -1507,5 +1507,86 @@
 ],
     "note": "34 оцифровка. Абсолютный УЧУ-момент. 1) Нет, это не я зашакалил в ноль картинки, это так в оригинале было! Берегите свои глаза. 2) Стилизация под первый Квейк впечатляет! Еще бы анимация побыстрее была... 3) Первый выпуск, где ЕХЕ начали вставлять буквально рекламу при открытии отдельных разделов! 4) Музыка теперь будет из хитовых игр. Я бы офигел от такого завершения 98го, в хорошем смысле.",
     "viewpage_description": "Декабрьский диск Game.EXE 1998 года собран в самый разгар сезона больших релизов. На нём демо-версии Thief: The Dark Project, Anno 1602, Star Wars: Rogue Squadron 3D, Redguard, The Settlers 3 и Descent 3, а также русская приключенческая игра «Братья Пилоты». Отдельный раздел отдан патчам для только что вышедших хитов: Half-Life, Fallout 2, Tomb Raider III, SiN, Blood II и Need for Speed III. Оболочка с шлюзовыми дверями почти как из первого Quake сама по себе приятное зрелище."
+  },
+  {
+    "id": "si-1998-07",
+    "added": "2026-12-15",
+    "width": 1533,
+    "height": 1250,
+    "magazine": "si",
+    "magazine_title": "Страна игр",
+    "year": 1998,
+    "issue": "07",
+    "title": "Страна игр №07 (26) — Июль 1998",
+    "path": "discs/si/1998/07/index.html",
+    "cover_image": "discs/si/1998/07/assets/img/cover.webp",
+    "magazine_url": "https://archive.org/details/Game_Land_1998-07-26",
+    "disc_image": "discs/si/1998/07/assets/img/disc.webp",
+    "download_iso": "",
+    "vk_playlist_url": "",
+    "webamp_tracks": [],
+    "note": "35 оцифровка. Вроде бы рекорд по количеству демок и роликов от Страны Игр.",
+    "viewpage_description": "Демодиск «Страны игр» за июль 1998 года предлагает попробовать свежие хиты сезона. Среди демо-версий — тактический Commandos, Mech Commander и Monster Truck Madness 2. Отдельный раздел с роликами показывает геймплей Half-Life, Tiberian Sun, Grim Fandango, Tenchu и Road Rash 3D, а также трейлеры фильмов Blade и The Fifth Element. На диске есть и полезный софт: драйверы, звуковые пакеты и утилиты для 3dfx."
+  },
+  {
+    "id": "nim-1999-05",
+    "added": "2026-12-15",
+    "width": 1600,
+    "height": 1200,
+    "magazine": "nim",
+    "magazine_title": "Навигатор игрового мира",
+    "year": 1999,
+    "issue": "05",
+    "title": "Навигатор игрового мира №05 (25) — Май 1999",
+    "path": "/discs/nim/1999/05/index.html",
+    "cover_image": "/discs/nim/1999/05/assets/img/cover.webp",
+    "magazine_url": "https://archive.org/details/GameWorldNavigator_1999-05-025",
+    "disc_image": "/discs/nim/1999/05/assets/img/disc.webp",
+    "download_iso": "",
+    "vk_playlist_url": "https://vk.ru/music/playlist/-240437459_21_b212e3814f27d84b74",
+    "webamp_tracks": [
+  {
+    "metaData": {
+      "artist": "НИМ #05/1999",
+      "title": "Неизвестный трек 1"
+    },
+    "url": "music/nim/1999/05/track01.opus",
+    "duration": 113
+  },
+  {
+    "metaData": {
+      "artist": "НИМ #05/1999",
+      "title": "Неизвестный трек 2"
+    },
+    "url": "music/nim/1999/05/track02.opus",
+    "duration": 126
+  },
+  {
+    "metaData": {
+      "artist": "НИМ #05/1999",
+      "title": "Неизвестный трек 3"
+    },
+    "url": "music/nim/1999/05/track03.opus",
+    "duration": 189
+  },
+  {
+    "metaData": {
+      "artist": "НИМ #05/1999",
+      "title": "Неизвестный трек 4"
+    },
+    "url": "music/nim/1999/05/track04.opus",
+    "duration": 113
+  },
+  {
+    "metaData": {
+      "artist": "НИМ #05/1999",
+      "title": "Неизвестный трек 5"
+    },
+    "url": "music/nim/1999/05/track05.opus",
+    "duration": 257
+  }
+],
+    "note": "36 оцифровка. А вот и первый юбилей! Навигатор оптимистично смотрит в будущее и не зря - до сих пор живой. Снова опечатки в названиях игр (даже на накатке диска!), а вот авторских комментариев не будет. Так в свойствах оболочки и прописано, 'Comments': 'Nah...'",
+    "viewpage_description": "Диск к юбилейному, 25-му номеру журнала «Навигатор игрового мира» за 1999 год. Редакция по случаю праздника объявляет локальный юбилей и обещает дожить до пятидесятого и сотого выпуска. Внутри свежие по тем временам демо-версии: Drakan с героиней-воительницей, Need for Speed: High Stakes, Settlers 3 в многопользовательской демке, Battlezone с набором миссий The Red Odyssey, две игры по «Звездным войнам» (Episode I Racer и Phantom Menace), Starfleet Command и Starsiege. Из видео есть ролики по Drakan, Omikron, Planet Racer, Seed и System Shock 2."
   }
 ]

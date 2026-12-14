@@ -1,0 +1,58 @@
+NaviBrush Ru / NaviBrush Eng
+============================
+Files:       navibrush-ru.woff2  (+ .ttf)   - Cyrillic + Latin, version 1.4
+             navibrush-eng.woff2 (+ .ttf)   - Latin only,        version 1.0
+Format:      WOFF2 / TrueType outlines, 1000 units per em
+Created:     November-December 2026
+
+WHAT IT IS / Что это
+--------------------
+Hand-drawn brush-style, all-caps display fonts reconstructed for a web archive of
+the interface of the magazine disc "Навигатор игрового мира" (Game World
+Navigator), issue 05/1999 (GNAVY.EXE). Menus and lists of that disc were raster
+images; the letters were vectorised from enlarged copies of those images.
+
+Реконструкция шрифтов для веб-архива оболочки диска журнала «Навигатор игрового
+мира» №5/1999. Меню и списки на диске были растровыми картинками; буквы
+векторизованы с увеличенных копий этих картинок.
+
+TWO FONTS / Два шрифта
+----------------------
+NaviBrush Eng - Latin capitals, digits and basic punctuation, traced from the
+  menu/list images (digits and punctuation drawn in the Latin weight).
+  Lowercase Latin = capitals. No Cyrillic.
+NaviBrush Ru  - Cyrillic capitals (А-Я, Ё), traced from the intro-screen text
+  image, plus Latin and digits; digits are emboldened to match the heavier
+  Cyrillic letters. Lowercase Cyrillic = capitals.
+  Ё, Ф, Ц, Щ and the dots of Ё were drawn by hand (not present in the image).
+  Hyphen, dashes, period and comma are traced from the intro-screen image.
+Use Eng for English text and Ru for Russian text.
+
+ORIGIN / Происхождение
+----------------------
+- Latin A-Z (except X), digits 0 2 3 4 5 6 8 9 and the signs - : . were traced
+  from the original 1999 interface images.
+- X, 1, 7 and the signs , ; ! ? ' " ( ) / + = * _ were drawn by hand
+  (with AI assistance) in the same style.
+- The typefaces used in the original 1999 images have not been identified.
+  The design of those letterforms belongs to its original author(s).
+
+RIGHTS / Права
+--------------
+No claim is made to the original typeface designs or to the original magazine,
+its artwork or trademarks, which belong to their respective owners.
+Published for archival, historical and non-commercial purposes only, AS IS,
+without any warranty of any kind. Use at your own risk.
+If you are the author or rights holder of the original lettering and want these
+files changed or removed, please contact: [your contact / e-mail].
+
+Шрифты опубликованы в архивных и некоммерческих целях «как есть», без гарантий.
+Права на оригинальные начертания, журнал, его оформление и товарные знаки
+принадлежат их владельцам. Если вы автор или правообладатель оригинальных
+надписей и хотите изменить или удалить файлы — напишите: [ваш контакт / e-mail].
+
+TECHNICAL / Технические данные
+------------------------------
+Ru: 92 glyphs, space 640 units, side bearings 14 (Latin) / 50 (Cyrillic).
+Eng: 54 glyphs, space 540 units, side bearings 14.
+No kerning. Built with potrace tracing and Python fontTools.
