@@ -1588,5 +1588,25 @@
 ],
     "note": "36 оцифровка. А вот и первый юбилей! Навигатор оптимистично смотрит в будущее и не зря - до сих пор живой. Снова опечатки в названиях игр (даже на накатке диска!), а вот авторских комментариев не будет. Так в свойствах оболочки и прописано, 'Comments': 'Nah...'",
     "viewpage_description": "Диск к юбилейному, 25-му номеру журнала «Навигатор игрового мира» за 1999 год. Редакция по случаю праздника объявляет локальный юбилей и обещает дожить до пятидесятого и сотого выпуска. Внутри свежие по тем временам демо-версии: Drakan с героиней-воительницей, Need for Speed: High Stakes, Settlers 3 в многопользовательской демке, Battlezone с набором миссий The Red Odyssey, две игры по «Звездным войнам» (Episode I Racer и Phantom Menace), Starfleet Command и Starsiege. Из видео есть ролики по Drakan, Omikron, Planet Racer, Seed и System Shock 2."
+  },
+  {
+    "id": "si-1998-08",
+    "added": "2026-12-20",
+    "width": 1533,
+    "height": 1250,
+    "magazine": "si",
+    "magazine_title": "Страна игр",
+    "year": 1998,
+    "issue": "08",
+    "title": "Страна игр №08 (27) — Август 1998",
+    "path": "discs/si/1998/08/index.html",
+    "cover_image": "discs/si/1998/08/assets/img/cover.webp",
+    "magazine_url": "https://archive.org/details/Game_Land_1998-08-27",
+    "disc_image": "discs/si/1998/08/assets/img/disc.webp",
+    "download_iso": "",
+    "vk_playlist_url": "",
+    "webamp_tracks": [],
+    "note": "37 оцифровка. Демка Петьки была неинтерактивной в виде запускаемой программы, но для вас я сделал обычное видео.",
+    "viewpage_description": "Демо-диск «Страны игр» за август 1998 года предлагает попробовать несколько заметных проектов того времени. Среди демо — Grim Fandango, Baldur’s Gate, Warlords III: Darklords Rising и Settlers 3. Есть также House of the Dead, Gex: Enter the Gecko и Starcraft Shareware. В разделе видео — ролики по «Петьке и Василию Ивановичу», Baldur’s Gate и Tribalore. В софте собраны патчи, карты для StarCraft и дистрибутивы Internet Explorer 4.01."
   }
 ]
