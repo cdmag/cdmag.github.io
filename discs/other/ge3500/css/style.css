@@ -39,6 +39,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Play
 .gen{width:112px;text-align:center;color:#f1f1f1;font:700 9.5px/16px "ArimoV",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .lens{position:absolute;height:22px;color:#fff;font:11px/22px "ArimoV",Arial,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.02em;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'><path d='M0 11 Q8 0 50 0 Q92 0 100 11 Q92 22 50 22 Q8 22 0 11Z' fill='%23080808'/></svg>") center/100% 100% no-repeat}
+.su{font-size:.79em}   /* малая капитель Alegreya SC рисует «у» как латинскую ʏ — берём заглавную У нужного размера */
 .val{position:absolute;height:18px;text-align:center;font:800 16.8px/18px "AlegSC","Alegreya SC",Georgia,serif;color:#0a0a0a;letter-spacing:.01em;white-space:nowrap}
 
 /* компания */

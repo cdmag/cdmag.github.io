@@ -600,7 +600,7 @@ async function screenGame(g){
       d.innerHTML=t?t.split(/\r?\n\s*/).filter(s=>s.trim()).map(s=>'<p>'+esc(s.trim().replace(/\s{2,}/g,' '))+'</p>').join(''):'';
     }else{
       const lens=(txt,x,y,w)=>panel.appendChild(el('div','lens',txt,{left:x+'px',top:y+'px',width:w+'px'}));
-      const vals=(arr,x,y,w)=>arr.forEach((t,k)=>panel.appendChild(el('div','val',esc(t),{left:x+'px',top:(y+k*18)+'px',width:w+'px'})));
+      const vals=(arr,x,y,w)=>arr.forEach((t,k)=>panel.appendChild(el('div','val',esc(t).replace(/у/g,'<span class="su">У</span>'),{left:x+'px',top:(y+k*18)+'px',width:w+'px'})));
       lens('Процессор',163,171,170);vals([CPU[g.cpu]],163,198,170);
       lens('Память',163,225,170);vals([g.ram+' Mb'],163,252,170);
       lens('Видеорежим(ы)',163,279,170);vals(videoList(g),163,306,170);
