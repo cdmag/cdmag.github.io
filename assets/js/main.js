@@ -640,6 +640,8 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
     }
 
     function formatUpdateLabel(disc) {
+      // «Разное»: диск без номера выпуска — показываем только название
+      if (disc.magazine === "other") return `${disc.title || disc.issue_label || disc.issue} · ${disc.year}`;
       const title = disc.magazine_title || disc.magazine || "";
       return `${title} №${disc.issue} · ${disc.year}`;
     }
@@ -791,6 +793,13 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
         state.selectedYear = currentMagDiscs[0].year;
       }
 
+      // «Разное»: строка «Год» скрыта, вместо «Выпуск» — «Диск»
+      const isOther = state.selectedMagazine === "other";
+      const yearsRow = yearsContainer.closest(".popover-row");
+      if (yearsRow) yearsRow.style.display = isOther ? "none" : "";
+      const issuesLabel = issuesContainer.closest(".popover-row")?.querySelector(".popover-label");
+      if (issuesLabel) issuesLabel.textContent = isOther ? "Диск:" : "Выпуск:";
+
       const years = [...new Set(currentMagDiscs.map(d => d.year))].sort((a, b) => a - b);
       yearsContainer.innerHTML = years.map(y => {
         const isActive = y === state.selectedYear ? "active" : "";
@@ -804,7 +813,8 @@ const DEFAULT_COVER = "/assets/img/cover-default.webp";
 
       issuesContainer.innerHTML = currentYearDiscs.map(d => {
         const isActive = d.issue === state.selectedIssue ? "active" : "";
-        return `<button class="pill-btn ${isActive}" onclick="selectIssue('${d.issue}')">№ ${d.issue}</button>`;
+        const btnText = isOther ? (d.issue_label || d.title || d.issue) : `№ ${d.issue}`;
+        return `<button class="pill-btn ${isActive}" onclick="selectIssue('${d.issue}')">${btnText}</button>`;
       }).join("");
     }
 
