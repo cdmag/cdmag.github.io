@@ -1,6 +1,6 @@
 'use strict';
 /* Звук, музыка, мозаичные переходы, слайд-шоу «Акелла»/AG и интро. */
-const VOLUME={sound:0.4,music:0.4};                                   // громкость: эффекты и музыка (0…1)
+const VOLUME={sound:0.3,music:0.3};                                   // громкость: эффекты и музыка (0…1)
 const MUSIC_BASE='https://pub-458fa612ee1e4b929955e64ec40245a2.r2.dev/music/other/ge3500/'; // track01.opus … track10.opus
 let INTRO_ON=false;
 
