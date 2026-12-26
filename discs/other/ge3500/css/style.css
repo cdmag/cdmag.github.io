@@ -1,0 +1,119 @@
+/* Размеры в «родных» пикселях оболочки 640×480; сцена масштабируется transform: scale() (целевой масштаб 2,5 → 1600×1200). */
+@font-face{font-family:"BOXG";src:url(../assets/fonts/FSEX.woff2) format("woff2");unicode-range:U+2500-259F;font-display:swap}
+@font-face{font-family:"FSEX";src:url(../assets/fonts/FSEX.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"FiraXC";font-weight:700;src:url(../assets/fonts/FiraXC-Bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"ArimoV";font-weight:100 900;src:url(../assets/fonts/Arimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"AlegSC";font-weight:800;src:url(../assets/fonts/AlegreyaSC-ExtraBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"UbuntuMono";src:url(../assets/fonts/UbuntuMono.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"GE3500";src:url(../assets/fonts/GE3500-Screen.woff) format("woff");font-display:swap}
+@font-face{font-family:"Play";src:url(../assets/fonts/Play-Regular.woff2) format("woff2");font-display:swap}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Play",Arial,sans-serif;cursor:var(--cur-arrow,default)}
+#stage{position:absolute;left:0;top:0;width:640px;height:480px;transform-origin:0 0}
+#scene{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;text-rendering:geometricPrecision}
+#scene *{-webkit-user-drag:none}
+.bg,.sp{position:absolute;background-repeat:no-repeat;background-size:100% 100%;pointer-events:none}
+.bg{left:0;top:0;width:640px;height:480px}
+.btn,.mi,.hs,.blue,.clk{cursor:var(--cur-hand,pointer)}
+.row{cursor:var(--cur-arrow,default)}
+.scr{cursor:var(--cur-open,grab)}
+.btn,.mi,.hs{position:absolute}
+.mi{transform-origin:center}
+.dim{opacity:.35}
+#err{position:fixed;left:0;right:0;top:40%;color:#f66;text-align:center;font:16px Arial;padding:20px}
+
+/* список */
+.row{position:absolute;left:22px;width:577px;height:18px;line-height:18px;font-family:"GE3500","UbuntuMono","FSEX",monospace;font-size:16px;font-kerning:none;letter-spacing:0;color:#050505;white-space:nowrap}
+.row.sel{background:#1b1b1b;color:#f4f4f4}
+.row>span{position:absolute;top:0;height:18px;overflow:hidden}
+.c1{left:2px;width:304px}.c2{left:310px;width:224px}.c3{left:544px;width:32px}
+.blue{color:#1632e0}.row.sel .blue{color:#8aa6ff}
+.blue:hover{text-decoration:underline}
+.h2{position:absolute;left:336px;top:62px;width:222px;height:24px;border-radius:12px}
+.h2:hover{background:rgba(255,255,255,.28)}
+.h2lab{position:absolute;left:336px;top:62px;width:222px;height:24px;border-radius:12px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,#d9ebfa 0%,#a9cdee 55%,rgba(180,210,240,.2) 100%);
+  color:#fff;font:bold 12.5px/24px "Play",Arial;text-align:center;text-transform:uppercase;letter-spacing:.14em;text-shadow:1px 1px 0 #3d6ea5,-1px 0 0 #3d6ea5}
+.lbl{position:absolute;left:222px;width:124px;height:12px;font:bold 10px/12px "Play",Arial;color:#222;text-align:center;background:linear-gradient(#e7e7e7,#9c9c9c);transform:skewX(-8deg);pointer-events:none}
+
+/* карточка */
+.thumb{position:absolute;left:22px;width:110px;height:80px;background:#000 center/100% 100% no-repeat}
+.cam{position:absolute;cursor:var(--cur-camera,pointer)}
+.title{position:absolute;left:148px;top:74px;width:444px;height:34px;display:flex;justify-content:center;text-align:center;font:700 26px/34px "FiraXC","Oswald",Impact,sans-serif;color:#e8321e;white-space:nowrap;overflow:hidden;letter-spacing:.01em}
+.comp{position:absolute;left:148px;top:106px;width:444px;text-align:center;font:bold 12.5px/16px "Play",Arial;letter-spacing:.07em;color:#0a0a0a;white-space:nowrap;overflow:hidden}
+.year{position:absolute;left:148px;top:127px;width:444px;text-align:center;font:bold 12.5px/16px "Play",Arial;letter-spacing:.07em;color:#0a0a0a}
+.desc{position:absolute;left:141px;top:161px;width:450px;height:226px;overflow:hidden;font:16px/16px "GE3500","UbuntuMono","FSEX","Courier New",monospace;font-kerning:none;color:#161616;text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.desc p{margin:0;text-indent:40px}
+.genbox{position:absolute;left:22px;top:262px;width:112px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.gen{width:112px;text-align:center;color:#f1f1f1;font:700 9.5px/16px "ArimoV",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.ctl{position:absolute;pointer-events:none}
+.lens{position:absolute;height:22px;color:#fff;font:11px/22px "ArimoV",Arial,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.02em;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'><path d='M0 11 Q8 0 50 0 Q92 0 100 11 Q92 22 50 22 Q8 22 0 11Z' fill='%23080808'/></svg>") center/100% 100% no-repeat}
+.val{position:absolute;height:18px;text-align:center;font:800 16.8px/18px "AlegSC","Alegreya SC",Georgia,serif;color:#0a0a0a;letter-spacing:.01em;white-space:nowrap}
+
+/* компания */
+.addr{position:absolute;left:28px;top:302px;width:256px;height:80px;overflow:hidden;font:16px/16px "GE3500","UbuntuMono","FSEX","Courier New",monospace;color:#161616;white-space:pre;text-align:center}
+.url{position:absolute;left:116px;top:394px;width:470px;height:20px;font:16px/20px "GE3500","UbuntuMono","FSEX",monospace;color:#1a1fb0}
+.logo{position:absolute;left:29px;top:63px;width:254px;height:177px;background:#000 center/100% 100% no-repeat}
+.cc{left:4px;width:280px}
+
+/* оверлеи: выход, просмотр скриншотов, слайдшоу (внутри сцены 640×480, т.е. 1600×1200 при масштабе 2,5) */
+#full{position:absolute;left:0;top:0;width:640px;height:480px;z-index:50;display:none;background:#000;cursor:var(--cur-arrow,default)}
+.fimg{position:absolute;inset:0;background:center/100% 100% no-repeat;pointer-events:none}
+.dlg{position:absolute;left:153px;top:111px;width:333px;height:258px;background-size:100% 100%;pointer-events:none}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+
+/* найденный фрагмент в выделенной строке */
+.hl{background:#fff;color:#000;outline:1px solid #000;padding:0 1px;margin:0 -1px}
+/* окно поиска: поле ввода поверх нарисованной рамки */
+.sinp{position:absolute;box-sizing:border-box;border:0;outline:0;background:transparent;color:#050505;font:bold 15px/24px "Play",Arial,sans-serif;padding:0 6px;cursor:text}
+/* окно сортировки: фон строки при наведении рисуем программно, текст — чёрная маска исходной надписи */
+.sortbar{position:absolute;box-sizing:border-box;border:1px solid #f3f3f6;border-right-color:#7d7f88;border-bottom-color:#7d7f88;pointer-events:none}
+/* текстовый раздел */
+.txtv{position:absolute;overflow:hidden}
+.txts{width:646px;transform:scale(.875,.8);transform-origin:0 0}   /* ячейка 7×12, как в оригинале (шрифт 8×16 сжат); внутри раскладка 8×15 */
+.txt{white-space:pre-wrap;word-break:break-all;font:16px/15px "BOXG","GE3500","UbuntuMono","FSEX",monospace;color:#0b0b0b;font-variant-ligatures:none;tab-size:8}
+.txt .g{font-style:normal;display:inline-block;width:8px;letter-spacing:0;text-align:center;overflow:visible;line-height:1;font-family:"FSEX","Segoe UI Symbol","DejaVu Sans Mono",sans-serif}
+
+/* фильтр */
+.ftxt{position:absolute;overflow:hidden;white-space:nowrap;font:17px/20px "UbuntuMono","FSEX",monospace;color:#8eeaff;pointer-events:none;letter-spacing:.02em}
+.finp{position:absolute;box-sizing:border-box;border:0;outline:0;background:transparent;color:#8eeaff;caret-color:#8eeaff;font:17px/20px "UbuntuMono","FSEX",monospace;letter-spacing:.02em;padding:0;cursor:text}
+.lensHL{position:absolute;border-radius:13px;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.12));pointer-events:none}
+.fcount{position:absolute;text-align:center;font:bold 15px/18px "Play",Arial,sans-serif;color:#0c141c;pointer-events:none}
+.crow{position:absolute;box-sizing:border-box;padding-left:4px;overflow:hidden;white-space:nowrap;font:13.5px/18px "Play",Arial,sans-serif;letter-spacing:.045em;color:#060606;cursor:var(--cur-hand,pointer)}
+.crow.blue{color:#1632e0}.crow.sel{background:#1b1b1b;color:#f4f4f4}.crow.blue.sel{color:#8aa6ff}
+/* сообщения */
+.notice{position:absolute;left:100px;right:100px;top:215px;padding:10px 14px;text-align:center;background:rgba(0,10,25,.72);border-radius:8px;color:#ffe24a;font:italic bold 16px/20px "Play",Arial,sans-serif;text-shadow:1px 1px 2px #000;pointer-events:none;opacity:0;transition:opacity .35s;z-index:99}
+
+#bosshot{position:absolute;left:0;top:0;width:7px;height:7px;z-index:60;cursor:var(--cur-hand,pointer)}
+.boss{position:absolute;left:0;top:0;width:640px;height:480px;z-index:70;background:#000 center/100% 100% no-repeat}
+/* викторина */
+.qq{position:absolute;text-align:center;font:14.5px/18px "ArimoV",Arial,sans-serif;color:#1a1af0;display:flex;align-items:flex-start;justify-content:center;pointer-events:none}
+.qa{position:absolute;font:16.5px/20px "UbuntuMono","FSEX",monospace;color:#0c0c0c;white-space:nowrap;pointer-events:none}
+.qc{position:absolute;text-align:center;font:italic bold 16px/18px "Play",Arial,sans-serif;pointer-events:none}
+.qr{color:#e8321e}.qg{color:#3d7a1d}
+.qs{position:absolute;text-align:center;font:bold 15px/18px "ArimoV",Arial,sans-serif;color:#fbf21b;pointer-events:none}
+
+.sinpt{color:#0a0a0a;font:bold 15px/22px "Play",Arial,sans-serif}
+.sinpw{color:#161616;font:bold 15px/20px "UbuntuMono","FSEX",monospace;letter-spacing:.02em}
+#printarea{display:none}
+@media print{
+  html,body{overflow:visible!important;height:auto!important;background:#fff!important}
+  body.printing #stage,body.printing #full,body.printing #err,body.printing #notice{display:none!important}
+  body.printing #printarea{display:block;white-space:pre-wrap;word-break:break-all;margin:0;font:11px/12px "UbuntuMono","FSEX",monospace;color:#000}
+}
+
+/* мозаика, слайды, интро */
+.mosaic{position:absolute;left:0;top:0;width:640px;height:480px;z-index:85;pointer-events:none}
+.show{position:absolute;left:0;top:0;width:640px;height:480px;z-index:40;background:#000;-webkit-user-drag:none;cursor:var(--cur-hand,pointer)}
+.simg{position:absolute;inset:0;background:center/100% 100% no-repeat;pointer-events:none}
+.roll{position:absolute;left:297px;top:346px;width:309px;height:134px;overflow:hidden;pointer-events:none}
+.rolltx{font:bold 13.5px/18px "Play",Arial,sans-serif;color:#00f300;text-align:center;transform:translateY(134px)}
+.intro{position:absolute;left:0;top:0;width:640px;height:480px;z-index:55;background:#000;-webkit-user-drag:none}
+.intro video{display:block;width:640px;height:480px}
+.press{position:absolute;left:0;right:0;top:420px;text-align:center;font:bold 16px/20px "Play",Arial,sans-serif;color:#ffe24a;text-shadow:1px 1px 2px #000}
+
+/* секретное меню, сообщение о коде */
+.sinp.secin{color:transparent;caret-color:#f01818;font:bold 14px/19px "UbuntuMono",monospace;padding:0 3px}
+.secmask{position:absolute;box-sizing:border-box;padding:0 3px;overflow:hidden;white-space:nowrap;color:#f01818;font:bold 14px/19px "UbuntuMono",monospace;pointer-events:none}
+.cheat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;pointer-events:none}
+.cheat img{display:block}
