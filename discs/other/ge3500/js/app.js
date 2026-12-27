@@ -122,8 +122,10 @@ let CLR=0;const dropGhost=()=>{ghost.innerHTML='';scene.style.visibility='';};
 function bg(file){const d=el('div','bg');d.style.backgroundImage=`url(assets/${file})`;scene.appendChild(d);
   const k=CLR;bgReady(file).then(()=>{if(k===CLR)dropGhost();});setTimeout(()=>{if(k===CLR)dropGhost();},2500);return d;}
 /* все шрифты грузятся сразу при открытии сайта (вместе с <link rel=preload> в index.html), чтобы текст не «моргал» при первом показе */
-if(document.fonts)['16px GE3500','16px FSEX','16px BOXG','700 26px FiraXC','800 14px ArimoV','800 13px AlegSC','16px UbuntuMono','16px Play'].forEach(f=>document.fonts.load(f,'ААяя Aa09 ─').catch(()=>{}));
-setTimeout(()=>{['1st_01','1st_02','1st_03','1st_04','1st_05','2nd_01','2nd_02','2nd_03','2nd_04','2nd_05','3rd_01','3rd_02','3rd_03','3rd_04','3rd_05','4th_00','5st_00'].forEach(f=>bgReady(f+'.webp'));},1500);
+const FONT_SPECS=['16px GE3500','16px FSEX','16px BOXG','700 26px FiraXC','800 14px ArimoV','800 13px AlegSC','16px UbuntuMono','16px Play'];
+if(document.fonts)FONT_SPECS.forEach(f=>document.fonts.load(f,'ААяя Aa09 ─').catch(()=>{}));
+const BG_FILES=['1st_01','1st_02','1st_03','1st_04','1st_05','2nd_01','2nd_02','2nd_03','2nd_04','2nd_05','3rd_01','3rd_02','3rd_03','3rd_04','3rd_05','4th_00','5st_00'].map(f=>f+'.webp');
+setTimeout(()=>BG_FILES.forEach(bgReady),1500);
 let toastT;function toast(t){let e=document.getElementById('toast');
   if(!e){e=el('div','','',{position:'absolute',left:'120px',right:'120px',bottom:'92px',padding:'6px 10px',background:'rgba(0,0,0,.82)',color:'#ffd84a',font:'bold 12px Play,Arial',textAlign:'center',borderRadius:'6px',zIndex:99,pointerEvents:'none',transition:'opacity .3s'});e.id='toast';stage.appendChild(e);}
   e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,1800);}

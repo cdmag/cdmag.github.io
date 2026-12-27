@@ -1,6 +1,6 @@
 'use strict';
 /* Звук, музыка, мозаичные переходы, слайд-шоу «Акелла»/AG и интро. */
-const VOLUME={sound:0.3,music:0.3};                                   // громкость: эффекты и музыка (0…1)
+const VOLUME={sound:0.4,music:0.4};                                   // громкость: эффекты и музыка (0…1)
 const MUSIC_BASE='https://pub-458fa612ee1e4b929955e64ec40245a2.r2.dev/music/other/ge3500/'; // track01.opus … track10.opus
 let INTRO_ON=false;
 
@@ -97,19 +97,51 @@ function runIntro(){
   INTRO_ON=true;
   const box=el('div','intro');stage.appendChild(box);
   const v=document.createElement('video');v.src='assets/intro/intro.webm';v.playsInline=true;v.preload='auto';v.volume=VOLUME.sound;v.muted=!!OPT.noSound;box.appendChild(v);
-  let over=false,playing=false,timers=[];
+  let over=false,playing=false,timers=[],booting=true,vBad=false;
   const wait=ms=>new Promise(r=>timers.push(setTimeout(r,ms)));
   const finish=()=>{if(over)return;over=true;timers.forEach(clearTimeout);v.pause();box.remove();
     document.querySelectorAll('canvas.mosaic').forEach(c=>c.remove());removeEventListener('keydown',onKey,true);INTRO_ON=false;Music.start();};
-  const onKey=e=>{e.stopPropagation();e.preventDefault();if(e.key==='Escape')finish();};
+  const onKey=e=>{e.stopPropagation();e.preventDefault();if(e.key==='Escape')finish();else if(booting)endBoot();};
   addEventListener('keydown',onKey,true);
   const show=f=>mosaic('assets/intro/'+f,()=>{if(!over){box.innerHTML='';box.appendChild(el('div','simg','',{backgroundImage:`url(assets/intro/${f})`}));}});
   const after=async()=>{await wait(500);if(over)return;await show('intro1.webp');await wait(2000);if(over)return;await show('intro2.webp');await wait(2000);if(over)return;
     await mosaic('assets/mainmenu.webp',finish);};
   let done=false;const next=()=>{if(!done){done=true;after();}};
-  v.onended=next;v.onerror=next;
+  v.onended=next;v.onerror=()=>{vBad=true;if(!booting)next();};
   const start=()=>v.play().then(()=>{playing=true;box.querySelector('.press')?.remove();}).catch(err=>{
     if(err.name==='NotAllowedError'){if(!box.querySelector('.press'))box.appendChild(el('div','press','Нажмите, чтобы начать'));}else next();});
-  box.onclick=()=>{if(!playing&&!done)start();else finish();};
-  start();
+  box.onclick=()=>{if(booting){endBoot();return;}if(!playing&&!done)start();else finish();};
+  /* ---------- экран загрузки в стиле DOS (до заставки): консольное сообщение → VFS/Sound → Loading с точками → Initialization complete ---------- */
+  const boot=el('div','boot');box.appendChild(boot);
+  const endBoot=()=>{if(!booting)return;booting=false;boot.remove();if(vBad)next();else start();};
+  const bootScreen=async()=>{
+    const ok=async ms=>{await wait(ms);return booting&&!over;};
+    timers.push(setTimeout(endBoot,12000));                                  // страховка: загрузка не может висеть бесконечно
+    await Promise.race([document.fonts.load('16px GE3500','Aa Яя').catch(()=>{}),wait(1500)]);
+    if(!booting||over)return;
+    // точки отражают реальную загрузку: шрифты, фоны, база, видео интро
+    const tasks=[...FONT_SPECS.map(f=>document.fonts.load(f,'ААяя Aa09 ─')),...BG_FILES.map(bgReady),
+      new Promise(r=>{const t=setInterval(()=>{if(typeof GAMES!=='undefined'&&GAMES&&GAMES.length){clearInterval(t);r();}},50);timers.push(t);}),
+      new Promise(r=>{if(v.readyState>=3)return r();v.addEventListener('canplay',r,{once:true});v.addEventListener('error',r,{once:true});timers.push(setTimeout(r,5000));})];
+    let loaded=0;tasks.forEach(p=>Promise.resolve(p).catch(()=>{}).then(()=>{loaded++;}));
+    // консольное сообщение выводится кусками с неровными паузами, как при старом DOS/BIOS-старте; всего 1 секунда
+    const con=el('div','bt-c');boot.innerHTML='';boot.appendChild(con);
+    const T0=performance.now();let at=0;
+    for(const [t,ms] of [['GE3500/W32 ',90],['DirectX Engine   ',140],['- 1.07.003 ',60],['with MMX\n',220],['Copyright (c) 1996-98 ',70],['by Alexander M. Albertian\n',260],['All Rights Reserved',160]]){
+      con.textContent+=t;at+=ms;if(!await ok(Math.max(0,T0+at-performance.now())))return;}   // расписание по абсолютному времени: нагрузка при старте не растягивает секунду
+    boot.innerHTML='<div class="bt-bar">ЭНЦИКЛОПЕДИЯ ИГР 3500 (tm)</div><div class="bt-l"></div><div class="bt-l"></div><div class="bt-l"></div><div class="bt-logo"></div>';
+    const [l1,l2,l3]=boot.querySelectorAll('.bt-l');
+    const set=(l,c,t)=>{l.className='bt-l '+c;l.textContent=t;};
+    set(l1,'g','VFS initialization');if(!await ok(300))return;
+    set(l1,'w','VFS initialized successfully');if(!await ok(150))return;
+    set(l2,'g','Sound initialization');if(!await ok(300))return;
+    set(l2,'w','Sound device - CD quality');if(!await ok(150))return;
+    set(l3,'g','Loading');
+    const N=24;let dots=0;
+    while(dots<N){if(dots<Math.floor(loaded/tasks.length*N)){dots++;l3.textContent='Loading'+'.'.repeat(dots);}if(!await ok(90))return;}
+    set(l3,'w','Initialization complete');
+    if(!await ok(500))return;
+    endBoot();
+  };
+  bootScreen();
 }

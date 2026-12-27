@@ -100,6 +100,11 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Play
 .roll{position:absolute;left:297px;top:346px;width:309px;height:134px;overflow:hidden;pointer-events:none}
 .rolltx{font:bold 13.5px/18px "Play",Arial,sans-serif;color:#00f300;text-align:center;transform:translateY(134px)}
 .intro{position:absolute;left:0;top:0;width:640px;height:480px;z-index:55;background:#000;-webkit-user-drag:none}
+.boot{position:absolute;left:0;top:0;width:640px;height:480px;z-index:3;background:#000;color:#fff;font:16px/16px "GE3500","UbuntuMono","FSEX",monospace;font-kerning:none;white-space:pre;overflow:hidden}
+.bt-c{color:#c0c0c0}
+.bt-bar{height:16px;background:#2019f7;color:#fbef46;text-align:center}
+.bt-l{height:16px}.bt-l.g{color:#5fd23b}.bt-l.w{color:#fff}
+.bt-logo{position:absolute;right:2px;bottom:2px;width:64px;height:80px;background:url(../assets/logo_intel_pentium.webp) no-repeat;pointer-events:none}
 .intro video{display:block;width:640px;height:480px}
 .press{position:absolute;left:0;right:0;top:420px;text-align:center;font:bold 16px/20px "Play",Arial,sans-serif;color:#ffe24a;text-shadow:1px 1px 2px #000}
 
