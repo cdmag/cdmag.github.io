@@ -2,7 +2,7 @@
 .DS_Store
 Thumbs.db
 desktop.ini
-.zip
-.rar
-.7z
+*.zip
+*.rar
+*.7z
 /cdmag-content01/
